@@ -83,7 +83,7 @@ export default {
     },
     methods: {
         async getAll() {
-            const res = await this.$get('/review/article/total', {
+            const res = await this.$get('/article/review/article/total', {
                 params: {
                     astatus: this.articleStatus,
                 },
@@ -100,7 +100,7 @@ export default {
         },
 
         async getPage() {
-            const res = await this.$get('/review/article/getpage', {
+            const res = await this.$get('/article/review/article/getpage', {
                 params: {
                     astatus: this.articleStatus,
                     page: this.page,
@@ -119,7 +119,7 @@ export default {
 
         handleChange(status) {
             this.articleStatus = status;
-            this.page === 1 ? this.reload() : this.page = 1;
+            this.page = 1; this.reload();
         },
 
         async changePage(pageNum) {

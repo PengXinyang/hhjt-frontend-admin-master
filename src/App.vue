@@ -11,7 +11,7 @@ export default {
   methods: {
     // 获取频道列表
     async getChannels() {
-      let res = await this.$get("/category/getall");
+      let res = await this.$get("/video/category/getall");
       this.$store.commit("updateChannels", res.data.data);
     },
   },

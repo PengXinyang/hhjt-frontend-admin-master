@@ -17,17 +17,22 @@ module.exports = defineConfig({
   // 用于在开发过程中快速启动一个本地开发服务器并提供静态文件服务、热更新、代理等功能
   devServer: {
     port: 8788, // 自定义端口
-    open: true, // 项目建成自动打开窗口
+    host: '127.0.0.1',
+    open: false,
     proxy: {
       "/api": {
         // target: "http://10.192.169.195:7070",  // 连接本地后端地址
-        target: 'http://localhost:9090',
+        target: process.env.BILIMILI_GATEWAY || 'http://127.0.0.1:18080',
         // target: "http://116.62.87.161:7070",  // 连接本地后端地址
         changeOrigin: true, // 是否改变源地址，设置为 true 可以通过更改请求头中的 host 和 origin 属性来更改请求的源地址
         ws: true, // 表示开启 WebSocket 代理。如果后端服务使用了 WebSocket，那么这个选项需要设置为 true
         pathRewrite: {
           "^/api": "" // 路径重写，去掉 /api 前缀
         }
+      },
+      '/media': {
+        target: process.env.BILIMILI_GATEWAY || 'http://127.0.0.1:18080',
+        changeOrigin: true,
       },
     },
     client: {

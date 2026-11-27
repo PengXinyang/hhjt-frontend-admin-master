@@ -35,8 +35,8 @@
                                     <td>{{ item.video.title }}</td>
                                     <td>{{ item.user.nickname }}</td>
                                     <td>
-                                        <span class="category" style="color: #1b3d94;">{{ item.category.mcName }}</span> /
-                                        <span class="category" style="color: #3884da;">{{ item.category.scName }}</span>
+                                        <span class="category" style="color: #1b3d94;">{{ (item.category.mainClassName || item.category.mcName) }}</span> /
+                                        <span class="category" style="color: #3884da;">{{ (item.category.subClassName || item.category.scName) }}</span>
                                     </td>
                                     <td>{{ item.video.uploadDate }}</td>
                                     <td>
@@ -124,7 +124,7 @@ export default {
 
         handleChange(status) {
             this.videoStatus = status;
-            this.page === 1 ? this.reload() : this.page = 1;
+            this.page = 1; this.reload();
         },
 
         async changePage(pageNum) {

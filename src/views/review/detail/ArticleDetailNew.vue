@@ -27,7 +27,7 @@
                                     <span>不予过审</span>
                                 </el-button>
                                 <el-button type="danger" class="btn" @click="handleStatusChange(3)" plain>
-                                    <span>永久删除</span>
+                                    <span>删除稿件</span>
                                 </el-button>
                             </div>
                         </div>
@@ -42,7 +42,7 @@
                         <div class="info-list">
                             <div class="list-title">说明</div>
                             <div class="list-content">
-                                <span class="video-text" v-html="linkifyText(article.description)"></span>
+                                <span class="video-text">{{ article.description || "暂无说明" }}</span>
                             </div>
                         </div>
                     </div>
@@ -53,7 +53,7 @@
 </template>
 
 <script>
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElMessageBox } from 'element-plus';
 
 export default {
     name: "VideoDetail",
@@ -67,7 +67,9 @@ export default {
     },
     methods: {
         async handleStatusChange(status) {
-            ElMessage.success('操作成功！');
+            if (status === 3) {
+                try { await ElMessageBox.confirm('确认删除这条稿件？', '删除确认', { type: 'warning' }); } catch { return; }
+            }
             this.$store.state.isLoading = true;
 
             const formData = new FormData();
@@ -82,6 +84,7 @@ export default {
                 });
 
                 if (res.data && res.data.code === 200) {
+                    ElMessage.success('操作成功');
                     if (status === 3) {
                         this.$router.push('/review/article/form');
                     } else {
@@ -109,7 +112,7 @@ export default {
         },
 
         async getArticleDetail() {
-            const res = await this.$get('/review/article/getone', {
+            const res = await this.$get('/article/review/article/getone', {
                 params: {
                     aid: this.$route.params.aid,
                 },
@@ -165,7 +168,7 @@ export default {
             try {
                 console.log("fetchMarkdown");
                 const aid = this.$route.params.aid;
-                const response = await this.$get('/column/markdown', {
+                const response = await this.$get('/article/column/markdown', {
                     params: { aid },
                     headers: { Authorization: "Bearer " + localStorage.getItem("bm_token") }
                 });
